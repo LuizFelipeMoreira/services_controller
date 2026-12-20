@@ -1,23 +1,12 @@
-.tabelinha {
-  width: 100%;
+.service-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 
-  thead {
-    color: #9c9898;
-    border-bottom: 2px solid $dark_blue;
-  }
-
-  td,
-  th {
-    padding: 2px 10px !important;
-  }
-
-  .service {
-    font-weight: 500;
-    color: $black;
-    border-radius: 5px;
-
-    &:nth-child(odd) {
-      background: $gray;
-    }
+  &__empty {
+    margin: 0;
+    padding: 32px;
+    text-align: center;
+    color: #6b7280;
   }
 }

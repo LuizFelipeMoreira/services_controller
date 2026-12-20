@@ -10,6 +10,7 @@ export const Home = () => {
   const [open, setOpen] = React.useState(false);
   const [name, setName] = React.useState('');
   const [activePage, setActivePage] = React.useState(1);
+  const [activeLab, setActiveLab] = React.useState('Wave');
 
   const submitForm = (e: FormEvent<HTMLButtonElement>) => {
     getServicesByName(name, 0);
@@ -41,7 +42,20 @@ export const Home = () => {
         </button>
       </div>
 
-      <p className="title-table fw-semibold">Clientes</p>
+      <div className="service-tabs" role="group" aria-label="Laboratório">
+        {['Wave', 'Braslab'].map((lab) => (
+          <button
+            key={lab}
+            type="button"
+            className={`title-table fw-semibold${activeLab === lab ? ' active' : ''}`}
+            aria-pressed={activeLab === lab}
+            onClick={() => setActiveLab(lab)}
+          >
+            {lab}
+          </button>
+        ))}
+      </div>
+
       <hr />
 
       <div className="research-field">
