@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node dist/src/app.js",
     "dev": "ts-node-dev -r dotenv/config --respawn --transpile-only ./src/app.ts",
-    "sass": "sass --watch ./src/public/sass/style.scss:./src/public/css/styles.css",
     "build": "tsc"
   },
   "keywords": [],
@@ -15,15 +14,12 @@
   "dependencies": {
     "@types/bcrypt": "^5.0.2",
     "bcrypt": "^5.1.1",
-    "body-parser": "^1.20.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
-    "ejs": "^3.1.10",
     "express": "^4.19.2",
     "express-async-errors": "^3.1.1",
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.9.7",
-    "sass": "^1.77.1",
     "sequelize": "^6.37.3",
     "ts-node-dev": "^2.0.0"
   },
