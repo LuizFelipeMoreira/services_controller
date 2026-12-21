@@ -62,14 +62,10 @@ class ServiceController {
   public async releaseService(req: Request, res: Response) {
     const id = parseInt(req.params.id as string);
 
-    try {
-      const releaseServiceUseCase = new ReleaseServiceUseCase(ServiceRepository);
-      await releaseServiceUseCase.execute(id);
+    const releaseServiceUseCase = new ReleaseServiceUseCase(ServiceRepository);
+    await releaseServiceUseCase.execute(id);
 
-      return res.status(200).json({ message: 'Serviço Liberado' });
-    } catch (error) {
-      console.log(error);
-    }
+    return res.status(200).json({ message: 'Serviço Liberado' });
   }
 
   public async getListPaginated(req: Request, res: Response) {
