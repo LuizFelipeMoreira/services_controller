@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node dist/src/app.js",
     "dev": "ts-node-dev -r dotenv/config --respawn --transpile-only ./src/app.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "node --test -r ts-node/register src/modules/services/use-cases/create-service/create-service.use-case.spec.ts src/modules/services/use-cases/delete-service/delete-service.use-case.spec.ts"
   },
   "keywords": [],
   "author": "",

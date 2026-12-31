@@ -4,9 +4,9 @@ import { UserRepositoryInterface } from './user.repository.interface';
 class UserRepository implements UserRepositoryInterface {
   async createUser(name: string, email: string, password: string) {
     const user = await User.create({
-      name,
+      nome: name,
       email,
-      password,
+      senhaHash: password,
     });
 
     return user.get();
@@ -21,7 +21,7 @@ class UserRepository implements UserRepositoryInterface {
     });
   }
 
-  async getUserById(id: number) {
+  async getUserById(id: string) {
     return await User.findOne({
       where: { id },
       raw: true,

@@ -5,7 +5,7 @@ import { UserRepositoryInterface } from '../../repositories/user.repository.inte
 
 interface IUserResponse {
   token: string;
-  id: number;
+  id: string;
   name: string;
 }
 
@@ -16,19 +16,19 @@ class LoginUserUseCase {
     const userExists = await this.authRepository.getUserByEmail(email);
     if (!userExists) throw new UserNotFound();
 
-    const isPasswordCorrect = await bcrypt.compare(password, userExists.password);
+    const isPasswordCorrect = await bcrypt.compare(password, userExists.senhaHash);
     if (!isPasswordCorrect) throw new InvalidCredentials();
 
-    const { id, name } = userExists;
+    const { id, nome } = userExists;
 
-    const token = jwt.sign({ id, name, email }, process.env.JWT_SECRET as string, {
+    const token = jwt.sign({ id, name: nome, email }, process.env.JWT_SECRET as string, {
       expiresIn: '1h',
     });
 
     return {
       token,
       id: userExists.id,
-      name: userExists.name,
+      name: userExists.nome,
     };
   }
 }
