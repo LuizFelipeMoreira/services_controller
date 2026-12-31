@@ -5,7 +5,7 @@ import { GetServiceByIdUseCase } from '../get-service-by-id/get-service-by-id.us
 class DeleteServiceUseCase {
   constructor(private serviceRepository: ServiceRepositoryInterface) {}
 
-  async execute(id: number): Promise<void> {
+  async execute(id: string): Promise<void> {
     const getServiceById = new GetServiceByIdUseCase(this.serviceRepository);
     const existingService = await getServiceById.execute(id);
 

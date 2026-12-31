@@ -6,13 +6,19 @@ import { ServiceRepositoryInterface } from '../../repositories/service.repositor
 import { DeleteServiceUseCase } from './delete-service.use-case';
 
 const existingService: ServiceResponseDTO = {
-  id: 42,
-  nome: 'Ana Silva',
+  id: 'service-42',
   lente: 'Monofocal',
-  laboratorio: 'Laboratório Central',
   os: 'OS-123',
-  dataIda: '2026-11-01',
-  dataEntrega: '2026-11-10',
+  status: 'pendente',
+  dataIda: '2026-11-01T10:00:00.000Z',
+  dataVolta: null,
+  liberadoEm: null,
+  deletadoEm: null,
+  mensagemEnviadaEm: null,
+  clienteId: 'client-1',
+  unidadeId: 'unit-1',
+  laboratorioId: 'laboratory-1',
+  liberadoPorId: null,
   createdAt: '2026-11-01T10:00:00.000Z',
   updatedAt: '2026-11-01T10:00:00.000Z',
 };
@@ -20,18 +26,18 @@ const existingService: ServiceResponseDTO = {
 test('DeleteServiceUseCase remove o serviço existente', async () => {
   const calls: string[] = [];
   const repository = {
-    getServiceById: async (id: number) => {
+    getServiceById: async (id: string) => {
       calls.push(`get:${id}`);
       return existingService;
     },
-    deleteService: async (id: number) => {
+    deleteService: async (id: string) => {
       calls.push(`delete:${id}`);
     },
   } as unknown as ServiceRepositoryInterface;
 
   await new DeleteServiceUseCase(repository).execute(existingService.id);
 
-  assert.deepEqual(calls, ['get:42', 'delete:42']);
+  assert.deepEqual(calls, ['get:service-42', 'delete:service-42']);
 });
 
 test('DeleteServiceUseCase retorna ServiceNotFound e não remove serviço inexistente', async () => {
@@ -44,7 +50,7 @@ test('DeleteServiceUseCase retorna ServiceNotFound e não remove serviço inexis
   } as unknown as ServiceRepositoryInterface;
 
   await assert.rejects(
-    new DeleteServiceUseCase(repository).execute(404),
+    new DeleteServiceUseCase(repository).execute('service-404'),
     ServiceNotFound
   );
   assert.equal(deleteCalled, false);

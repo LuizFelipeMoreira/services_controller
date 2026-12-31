@@ -3,7 +3,7 @@ import { ServiceRepositoryInterface } from '../../repositories/service.repositor
 class ReleaseServiceUseCase {
   constructor(private serviceRepository: ServiceRepositoryInterface) {}
 
-  async execute(id: number) {
+  async execute(id: string) {
     await this.serviceRepository.releaseServiceById(id);
   }
 }

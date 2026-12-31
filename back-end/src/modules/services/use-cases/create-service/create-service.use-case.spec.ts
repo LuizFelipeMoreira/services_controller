@@ -5,17 +5,23 @@ import { ServiceRepositoryInterface } from '../../repositories/service.repositor
 import { CreateServiceUseCase } from './create-service.use-case';
 
 const serviceInput: CreateServiceDTO = {
-  nome: 'Ana Silva',
   lente: 'Monofocal',
-  laboratorio: 'Laboratório Central',
   os: 'OS-123',
-  dataIda: '2026-11-01',
-  dataEntrega: '2026-11-10',
+  dataIda: '2026-11-01T10:00:00.000Z',
+  clienteId: 'client-1',
+  unidadeId: 'unit-1',
+  laboratorioId: 'laboratory-1',
 };
 
 const createdService: ServiceResponseDTO = {
-  id: 1,
+  id: 'service-1',
   ...serviceInput,
+  status: 'pendente',
+  dataVolta: null,
+  liberadoEm: null,
+  deletadoEm: null,
+  mensagemEnviadaEm: null,
+  liberadoPorId: null,
   createdAt: '2026-11-01T10:00:00.000Z',
   updatedAt: '2026-11-01T10:00:00.000Z',
 };

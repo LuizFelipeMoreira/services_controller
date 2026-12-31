@@ -1,6 +1,6 @@
 import { Op } from 'sequelize';
 import { ServiceModel } from '../../../database/model/service.model';
-import { CreateServiceDTO, ServiceResponseDTO } from '../dtos/service.dto';
+import { CreateServiceDTO, ServiceResponseDTO, UpdateServiceDTO } from '../dtos/service.dto';
 import {
   PaginatedResponse,
   ServiceRepositoryInterface,
@@ -12,11 +12,11 @@ class ServiceRepository implements ServiceRepositoryInterface {
     return newService.toJSON();
   }
 
-  async update(id: number, data: CreateServiceDTO): Promise<void> {
+  async update(id: string, data: UpdateServiceDTO): Promise<void> {
     await ServiceModel.update(data, { where: { id } });
   }
 
-  async deleteService(id: number): Promise<void> {
+  async deleteService(id: string): Promise<void> {
     await ServiceModel.destroy({ where: { id } });
   }
 
@@ -39,11 +39,11 @@ class ServiceRepository implements ServiceRepositoryInterface {
     return { count, rows: rows.map((item) => item.toJSON() as ServiceResponseDTO) };
   }
 
-  async releaseServiceById(id: number): Promise<void> {
+  async releaseServiceById(id: string): Promise<void> {
     await ServiceModel.update({ situacao: 'entregue' }, { where: { id } });
   }
 
-  async getServiceById(id: number): Promise<ServiceResponseDTO | null> {
+  async getServiceById(id: string): Promise<ServiceResponseDTO | null> {
     const service = await ServiceModel.findByPk(id);
     return service ? service.toJSON() : null;
   }

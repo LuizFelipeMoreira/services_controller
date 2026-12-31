@@ -22,16 +22,14 @@ class ServiceController {
 
   public async update(req: Request, res: Response) {
     const updateServiceUseCase = new UpdateServiceUseCase(ServiceRepository);
-    if (isNaN(+req.params.id)) throw new Error('Id not number');
-
-    await updateServiceUseCase.execute(+req.params.id, req.body);
+    await updateServiceUseCase.execute(req.params.id, req.body);
 
     return res.status(200).json(req.body);
   }
 
   public async delete(req: Request, res: Response) {
     const deleteServiceUseCase = new DeleteServiceUseCase(ServiceRepository);
-    await deleteServiceUseCase.execute(+req.params.id);
+    await deleteServiceUseCase.execute(req.params.id);
     return res.status(204).send();
   }
 
@@ -55,15 +53,13 @@ class ServiceController {
 
   public async getService(req: Request, res: Response) {
     const getServiceById = new GetServiceByIdUseCase(ServiceRepository);
-    const service = await getServiceById.execute(+req.params.id);
+    const service = await getServiceById.execute(req.params.id);
     return res.status(200).json(service);
   }
 
   public async releaseService(req: Request, res: Response) {
-    const id = parseInt(req.params.id as string);
-
     const releaseServiceUseCase = new ReleaseServiceUseCase(ServiceRepository);
-    await releaseServiceUseCase.execute(id);
+    await releaseServiceUseCase.execute(req.params.id);
 
     return res.status(200).json({ message: 'Serviço Liberado' });
   }

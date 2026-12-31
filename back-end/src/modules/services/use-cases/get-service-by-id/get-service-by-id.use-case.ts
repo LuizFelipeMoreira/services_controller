@@ -5,7 +5,7 @@ import { ServiceRepositoryInterface } from '../../repositories/service.repositor
 class GetServiceByIdUseCase {
   constructor(private serviceRepository: ServiceRepositoryInterface) {}
 
-  async execute(id: number): Promise<ServiceResponseDTO> {
+  async execute(id: string): Promise<ServiceResponseDTO> {
     const service = await this.serviceRepository.getServiceById(id);
 
     if (!service) throw new ServiceNotFound();
